@@ -1,6 +1,6 @@
 package io.github.ciph3rj.atramentum.fluid;
 
-import io.github.ciph3rj.atramentum.content.AtramentumMobEffects;
+import io.github.ciph3rj.atramentum.content.AtramentumUnvariedRegistries;
 import io.github.ciph3rj.atramentum.util.AtramentumTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,7 +9,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.entity.InsideBlockEffectType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -32,7 +35,7 @@ public abstract class AbstractInkFluid extends FlowingFluid implements Ink {
     protected void entityInside(Level level, BlockPos blockPos, Entity entity, InsideBlockEffectApplier insideBlockEffectApplier) {
         insideBlockEffectApplier.apply(InsideBlockEffectType.EXTINGUISH);
         if (entity instanceof LivingEntity livingEntity && !livingEntity.getType().is(AtramentumTags.EntityTypeTags.IMMUNE_TO_INKED))
-            livingEntity.addEffect(new MobEffectInstance(AtramentumMobEffects.INKED, 200, 0));
+            livingEntity.addEffect(new MobEffectInstance(AtramentumUnvariedRegistries.INKED, 200, 0));
     }
 
     public int getSlopeFindDistance(LevelReader levelReader) {

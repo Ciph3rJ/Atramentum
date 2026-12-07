@@ -1,6 +1,6 @@
 package io.github.ciph3rj.atramentum.mixin;
 
-import io.github.ciph3rj.atramentum.content.AtramentumMobEffects;
+import io.github.ciph3rj.atramentum.content.AtramentumUnvariedRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.world.entity.Entity;
@@ -23,8 +23,8 @@ public abstract class LayeredCauldronBlockMixin extends AbstractCauldronBlock {
 
     @Inject(method = "entityInside", at = @At("TAIL"))
     public void init(BlockState blockState, Level level, BlockPos blockPos, Entity entity, InsideBlockEffectApplier insideBlockEffectApplier, boolean bl, CallbackInfo ci) {
-        if (entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(AtramentumMobEffects.INKED)) {
-            livingEntity.removeEffect(AtramentumMobEffects.INKED);
+        if (entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(AtramentumUnvariedRegistries.INKED)) {
+            livingEntity.removeEffect(AtramentumUnvariedRegistries.INKED);
         }
     }
 }

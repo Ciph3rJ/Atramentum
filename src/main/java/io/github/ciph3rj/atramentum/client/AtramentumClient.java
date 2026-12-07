@@ -2,16 +2,27 @@ package io.github.ciph3rj.atramentum.client;
 
 import io.github.ciph3rj.atramentum.Atramentum;
 import io.github.ciph3rj.atramentum.block.DriedInkBlockFamily;
+import io.github.ciph3rj.atramentum.client.entity.model.InkBlobModel;
+import io.github.ciph3rj.atramentum.client.entity.model.InklingHeadModel;
+import io.github.ciph3rj.atramentum.client.entity.model.InklingModel;
+import io.github.ciph3rj.atramentum.client.entity.model.InkologerModel;
+import io.github.ciph3rj.atramentum.client.entity.renderer.*;
 import io.github.ciph3rj.atramentum.client.particle.DyedInkFootstepParticle;
 import io.github.ciph3rj.atramentum.client.particle.GlowInkFootstepParticle;
 import io.github.ciph3rj.atramentum.content.AtramentumBlocks;
+import io.github.ciph3rj.atramentum.content.AtramentumEntities;
 import io.github.ciph3rj.atramentum.content.AtramentumFluids;
-import io.github.ciph3rj.atramentum.content.AtramentumParticleTypes;
-import io.github.ciph3rj.cipherlib.helper.ColorMapHelper;
+import io.github.ciph3rj.atramentum.content.AtramentumUnvariedRegistries;
+import net.enderboy500.enderlib.client.ColorMapHelper;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.item.DyeColor;
 
 public class AtramentumClient implements ClientModInitializer {
@@ -52,8 +63,23 @@ public class AtramentumClient implements ClientModInitializer {
         FluidRenderHandlerRegistry.INSTANCE.register(AtramentumFluids.PINK_INK, AtramentumFluids.PINK_FLOWING_INK,
                 new SimpleFluidRenderHandler(Atramentum.id("block/dyed_ink_still"), Atramentum.id("block/dyed_ink_flow"), SimpleFluidRenderHandler.WATER_OVERLAY, DyeColor.PINK.getTextureDiffuseColor()));
 
-        ParticleFactoryRegistry.getInstance().register(AtramentumParticleTypes.DYED_INK_FOOTSTEPS, DyedInkFootstepParticle.Provider::new);
-        ParticleFactoryRegistry.getInstance().register(AtramentumParticleTypes.GLOW_INK_FOOTSTEPS, GlowInkFootstepParticle.Provider::new);
+        EntityModelLayerRegistry.registerModelLayer(InklingModel.INKLING, InklingModel::getTexturedModelData);
+        EntityRenderers.register(AtramentumEntities.INKLING, InklingRenderer::new);
+        EntityModelLayerRegistry.registerModelLayer(InkologerModel.INKOLOGER, InkologerModel::createBodyLayer);
+        EntityRenderers.register(AtramentumEntities.INKOLOGER, InkologerRenderer::new);
+        EntityModelLayerRegistry.registerModelLayer(InkBlobModel.INK_BLOB, InkBlobModel::createBodyLayer);
+        EntityRenderers.register(AtramentumEntities.INK_BLOB, InkBlobRenderer::new);
+        EntityRenderers.register(AtramentumEntities.INK_BLAST, InkBlastRenderer::new);
+
+        EntityModelLayerRegistry.registerModelLayer(InklingModel.INKLING_HEAD, InklingHeadModel::createHeadModel);
+        BlockEntityRendererRegistry.register(AtramentumEntities.INKLING_HEAD_BE, InklingHeadBlockRenderer::new);
+
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, AtramentumBlocks.BRITTLE_INK);
+
+        ParticleFactoryRegistry.getInstance().register(AtramentumUnvariedRegistries.DYED_INK_FOOTSTEPS, DyedInkFootstepParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(AtramentumUnvariedRegistries.GLOW_INK_FOOTSTEPS, GlowInkFootstepParticle.Provider::new);
+
+        ColorMapHelper.assignBlockColor(AtramentumBlocks.BRITTLE_INK, DyeColor.BLACK.getTextureDiffuseColor());
 
         ColorMapHelper.assignBlockColor(AtramentumBlocks.INK_CAULDRON, DyeColor.BLACK.getTextureDiffuseColor());
         ColorMapHelper.assignBlockColor(AtramentumBlocks.WHITE_INK_CAULDRON, DyeColor.WHITE.getTextureDiffuseColor());

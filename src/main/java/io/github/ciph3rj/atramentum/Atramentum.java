@@ -1,13 +1,17 @@
 package io.github.ciph3rj.atramentum;
 
+import io.github.ciph3rj.atramentum.block.BrittleInkBlock;
 import io.github.ciph3rj.atramentum.client.InkFogEnvironment;
 import io.github.ciph3rj.atramentum.content.*;
+import io.github.ciph3rj.atramentum.entity.Inkling;
+import io.github.ciph3rj.atramentum.entity.Inkologer;
 import io.github.ciph3rj.atramentum.util.AtramentumTags;
 import io.github.ciph3rj.atramentum.util.cauldron.AtramentumCauldronInteraction;
 import io.github.ciph3rj.atramentum.util.cauldron.ColorDyingUtil;
 import io.github.ciph3rj.atramentum.util.inkplayereffects.InkPlayerEffectRegistry;
-import io.github.ciph3rj.cipherlib.Cipher;
+import net.enderboy500.enderlib.events.DisablePlayerKeyInputEvent;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment;
@@ -16,6 +20,8 @@ import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.DispensibleContainerItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -59,10 +65,10 @@ public class Atramentum implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("Initializing Atramentum");
 
-		Cipher.addModId(MOD_ID);
-
 		var atmospheric = FogRenderer.FOG_ENVIRONMENTS.stream().filter(i -> i instanceof AtmosphericFogEnvironment).toList();
 		if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.level().getFluidState(BlockPos.containing(Minecraft.getInstance().player.getEyePosition())).is(AtramentumTags.FluidTags.INK)) {
+			FogRenderer.FOG_ENVIRONMENTS.add(new InkFogEnvironment());
+		} else if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.level().getBlockState(Minecraft.getInstance().player.blockPosition()).getBlock() instanceof BrittleInkBlock) {
 			FogRenderer.FOG_ENVIRONMENTS.add(new InkFogEnvironment());
 		} else {
 			FogRenderer.FOG_ENVIRONMENTS.add(FogRenderer.FOG_ENVIRONMENTS.indexOf(atmospheric.getLast()), new InkFogEnvironment());
@@ -74,16 +80,26 @@ public class Atramentum implements ModInitializer {
 
 		AtramentumItems.init();
 
-		AtramentumMobEffects.init();
+		AtramentumEntities.init();
+
+		AtramentumUnvariedRegistries.init();
 
 		InkPlayerEffectRegistry.loadAtramentumInkEffects();
 		ColorDyingUtil.load();
-		AtramentumParticleTypes.init();
 
 		AtramentumTags.BlockTags.init();
 		AtramentumTags.ItemTags.init();
 		AtramentumTags.EntityTypeTags.init();
 		AtramentumTags.FluidTags.init();
+
+		//////////////////////////
+
+		FabricDefaultAttributeRegistry.register(AtramentumEntities.INKLING, Inkling.createAttributes());
+		FabricDefaultAttributeRegistry.register(AtramentumEntities.INKOLOGER, Inkologer.createAttributes());
+		FabricDefaultAttributeRegistry.register(AtramentumEntities.INK_BLOB, AttributeSupplier.builder().add(Attributes.MAX_HEALTH, 1)
+				.add(Attributes.FOLLOW_RANGE, 0).add(Attributes.WAYPOINT_TRANSMIT_RANGE, 0).add(Attributes.STEP_HEIGHT, 0).add(Attributes.MOVEMENT_EFFICIENCY, 0)
+				.add(Attributes.GRAVITY, 0).add(Attributes.SCALE, 1).add(Attributes.ARMOR, 0).add(Attributes.ARMOR_TOUGHNESS, 0).add(Attributes.CAMERA_DISTANCE)
+				.add(Attributes.MAX_ABSORPTION, 0).add(Attributes.KNOCKBACK_RESISTANCE).add(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE).build());
 
 		//////////////////////////
 
@@ -104,6 +120,12 @@ public class Atramentum implements ModInitializer {
 		DispenserBlock.registerBehavior(AtramentumItems.PURPLE_INK_BUCKET, bucketDispenseItemBehavior);
 		DispenserBlock.registerBehavior(AtramentumItems.MAGENTA_INK_BUCKET, bucketDispenseItemBehavior);
 		DispenserBlock.registerBehavior(AtramentumItems.PINK_INK_BUCKET, bucketDispenseItemBehavior);
+
+		//////////////////////////
+
+		DisablePlayerKeyInputEvent.MOVEMENT_KEYS.register(livingEntity -> {
+            return livingEntity.getVehicle() != null && livingEntity.getVehicle().getType() == AtramentumEntities.INK_BLOB;
+        });
 
 		LOGGER.info("Finished Initializing Atramentum");
 	}

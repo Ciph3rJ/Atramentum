@@ -1,4 +1,4 @@
-package io.github.ciph3rj.atramentum.util;
+package io.github.ciph3rj.atramentum.util.accessors;
 
 import io.github.ciph3rj.atramentum.util.inkplayereffects.InkPlayerEffect;
 

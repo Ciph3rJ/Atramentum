@@ -4,7 +4,7 @@ import io.github.ciph3rj.atramentum.block.DriedInkBlockFamily;
 import io.github.ciph3rj.atramentum.content.AtramentumBlocks;
 import io.github.ciph3rj.atramentum.content.AtramentumItems;
 import io.github.ciph3rj.atramentum.util.AtramentumTags;
-import io.github.ciph3rj.cipherlib.helper.CipherLibRecipeGenerator;
+import net.enderboy500.enderlib.data.ERecipeGenerator;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -14,7 +14,7 @@ import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
 
-public class AtramentumRecipeGenerator extends CipherLibRecipeGenerator {
+public class AtramentumRecipeGenerator extends ERecipeGenerator {
     public AtramentumRecipeGenerator(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
         super(provider, recipeOutput);
     }

@@ -2,9 +2,9 @@ package io.github.ciph3rj.atramentum.block;
 
 import com.mojang.serialization.MapCodec;
 import io.github.ciph3rj.atramentum.Atramentum;
-import io.github.ciph3rj.atramentum.content.AtramentumMobEffects;
+import io.github.ciph3rj.atramentum.content.AtramentumUnvariedRegistries;
 import io.github.ciph3rj.atramentum.util.AtramentumTags;
-import io.github.ciph3rj.atramentum.util.LivingEntityAccessor;
+import io.github.ciph3rj.atramentum.util.accessors.LivingEntityAccessor;
 import io.github.ciph3rj.atramentum.util.cauldron.AtramentumCauldronInteraction;
 import io.github.ciph3rj.atramentum.util.cauldron.ColorDyingUtil;
 import io.github.ciph3rj.atramentum.util.inkplayereffects.InkPlayerEffect;
@@ -163,7 +163,7 @@ public class InkCauldronBlock extends AbstractCauldronBlock implements CauldronI
         if (entity instanceof LivingEntityAccessor livingEntityAccessor && !blockState.getValue(DRIED)) {
             if (INK_EFFECTS.containsKey(this)) livingEntityAccessor.setInkEffect(getFromBlock(this));
             if (entity instanceof LivingEntity livingEntity && !livingEntity.getType().is(AtramentumTags.EntityTypeTags.IMMUNE_TO_INKED))
-                livingEntity.addEffect(new MobEffectInstance(AtramentumMobEffects.INKED, 200, 0));
+                livingEntity.addEffect(new MobEffectInstance(AtramentumUnvariedRegistries.INKED, 200, 0));
         }
         super.entityInside(blockState, level, blockPos, entity, insideBlockEffectApplier, bl);
     }

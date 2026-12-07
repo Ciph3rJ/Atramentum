@@ -5,7 +5,8 @@
 	"name": "Atramentum",
 	"description": "Ink all around!!",
 	"authors": [
-		"Ciph3rJ"
+		"Ciph3rJ",
+		"Enderboy500"
 	],
 	"license": "EBMC-1A",
 	"icon": "assets/atramentum/icon.png",
@@ -29,6 +30,7 @@
 		"fabricloader": "*",
 		"minecraft": "~1.21.11",
 		"java": ">=21",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"enderlib": ">=1.5.4-1.21.11"
 	}
 }

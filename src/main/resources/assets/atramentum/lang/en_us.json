@@ -16,6 +16,9 @@
   "item.atramentum.purple_ink_bucket": "Purple Ink Bucket",
   "item.atramentum.magenta_ink_bucket": "Magenta Ink Bucket",
   "item.atramentum.pink_ink_bucket": "Pink Ink Bucket",
+  "item.atramentum.inkling_spawn_egg": "Inkling Spawn Egg",
+  "item.atramentum.inkologer_spawn_egg": "Inkologer Spawn Egg",
+  "item.atramentum.inkling_head": "Inkling Head",
 
   "block.atramentum.ink": "Ink",
   "block.atramentum.glow_ink": "Glow Ink",
@@ -333,11 +336,22 @@
   "block.atramentum.dried_lavender_ink_tile_wall": "Dried Lavender Ink Tile Wall",
   "block.atramentum.dried_pink_ink_tile_wall": "Dried Pink Ink Tile Wall",
   "block.atramentum.dried_salmon_ink_tile_wall": "Dried Salmon Ink Tile Wall",
+  "block.atramentum.inkling_head": "Inkling Head",
+  "block.atramentum.inkling_wall_head": "Inkling Head",
+  "block.atramentum.brittle_ink": "Brittle Ink",
+
+  "entity.atramentum.inkling": "Inkling",
+  "entity.atramentum.inkologer": "Inkologer",
+  "entity.atramentum.ink_blob": "Ink Blob",
+  "entity.atramentum.ink_blast": "Ink Blast",
 
   "effect.atramentum.inked": "Inked",
 
   "particle.minecraft.dyed_ink_footsteps": "Ink Footstep",
   "particle.minecraft.glow_ink_footsteps": "Ink Footstep",
+
+  "death.attack.dissolved": "%1$s dissolved",
+  "death.attack.dissolved.player": "%1$s dissolved while fighting %2$s",
 
   "advancement.atramentum.root.title": "Atramentum",
   "advancement.atramentum.why_is_my_milk_black.title": "Why Is My Milk Black?",

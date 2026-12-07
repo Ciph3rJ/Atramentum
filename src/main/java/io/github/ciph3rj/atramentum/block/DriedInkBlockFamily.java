@@ -1,9 +1,9 @@
 package io.github.ciph3rj.atramentum.block;
 
 import io.github.ciph3rj.atramentum.Atramentum;
-import io.github.ciph3rj.cipherlib.helper.CipherLibRecipeGenerator;
-import io.github.ciph3rj.cipherlib.helper.ColorMapHelper;
-import io.github.ciph3rj.cipherlib.helper.RegistryHelper;
+import net.enderboy500.enderlib.client.ColorMapHelper;
+import net.enderboy500.enderlib.data.ERecipeGenerator;
+import net.enderboy500.enderlib.registry.template.EBlockRegistry;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.advancements.criterion.ItemPredicate;
@@ -18,22 +18,24 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public record DriedInkBlockFamily(Block driedInk, Block driedInkStairs, Block driedInkSlab, Block driedInkWall, Block driedInkBricks, Block driedInkBrickStairs, Block driedInkBrickSlab,
                                   Block driedInkBrickWall, Block driedInkTiles, Block driedInkTileStairs, Block driedInkTileSlab, Block driedInkTileWall) {
+    static EBlockRegistry registry = new EBlockRegistry(Atramentum.MOD_ID);
+
     public static DriedInkBlockFamily create(String color, DyeColor dyeColor) {
-        Block DRIED_INK = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(dyeColor));
-        Block DRIED_INK_STAIRS = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_stairs", properties -> new StairBlock(DRIED_INK.defaultBlockState(), properties),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_STAIRS).mapColor(dyeColor));
-        Block DRIED_INK_SLAB = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_SLAB).mapColor(dyeColor));
-        Block DRIED_INK_WALL = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_WALL).mapColor(dyeColor));
-        Block DRIED_INK_BRICKS = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_bricks", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(dyeColor));
-        Block DRIED_INK_BRICK_STAIRS = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_brick_stairs", properties -> new StairBlock(DRIED_INK_BRICKS.defaultBlockState(), properties),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_STAIRS).mapColor(dyeColor));
-        Block DRIED_INK_BRICK_SLAB = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_brick_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_SLAB).mapColor(dyeColor));
-        Block DRIED_INK_BRICK_WALL = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_brick_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_WALL).mapColor(dyeColor));
-        Block DRIED_INK_TILES = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_tiles", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(dyeColor));
-        Block DRIED_INK_TILE_STAIRS = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_tile_stairs", properties -> new StairBlock(DRIED_INK_TILES.defaultBlockState(), properties),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_STAIRS).mapColor(dyeColor));
-        Block DRIED_INK_TILE_SLAB = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_tile_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_SLAB).mapColor(dyeColor));
-        Block DRIED_INK_TILE_WALL = RegistryHelper.registerBlockWithItem("dried_" + color + "_ink_tile_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_WALL).mapColor(dyeColor));
+        Block DRIED_INK = registry.registerBlockWithItem("dried_" + color + "_ink", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(dyeColor), false);
+        Block DRIED_INK_STAIRS = registry.registerBlockWithItem("dried_" + color + "_ink_stairs", properties -> new StairBlock(DRIED_INK.defaultBlockState(), properties),
+                BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_STAIRS).mapColor(dyeColor), false);
+        Block DRIED_INK_SLAB = registry.registerBlockWithItem("dried_" + color + "_ink_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_SLAB).mapColor(dyeColor), false);
+        Block DRIED_INK_WALL = registry.registerBlockWithItem("dried_" + color + "_ink_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_WALL).mapColor(dyeColor), false);
+        Block DRIED_INK_BRICKS = registry.registerBlockWithItem("dried_" + color + "_ink_bricks", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(dyeColor), false);
+        Block DRIED_INK_BRICK_STAIRS = registry.registerBlockWithItem("dried_" + color + "_ink_brick_stairs", properties -> new StairBlock(DRIED_INK_BRICKS.defaultBlockState(), properties),
+                BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_STAIRS).mapColor(dyeColor), false);
+        Block DRIED_INK_BRICK_SLAB = registry.registerBlockWithItem("dried_" + color + "_ink_brick_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_SLAB).mapColor(dyeColor), false);
+        Block DRIED_INK_BRICK_WALL = registry.registerBlockWithItem("dried_" + color + "_ink_brick_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_WALL).mapColor(dyeColor), false);
+        Block DRIED_INK_TILES = registry.registerBlockWithItem("dried_" + color + "_ink_tiles", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(dyeColor), false);
+        Block DRIED_INK_TILE_STAIRS = registry.registerBlockWithItem("dried_" + color + "_ink_tile_stairs", properties -> new StairBlock(DRIED_INK_TILES.defaultBlockState(), properties),
+                BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_STAIRS).mapColor(dyeColor), false);
+        Block DRIED_INK_TILE_SLAB = registry.registerBlockWithItem("dried_" + color + "_ink_tile_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_SLAB).mapColor(dyeColor), false);
+        Block DRIED_INK_TILE_WALL = registry.registerBlockWithItem("dried_" + color + "_ink_tile_wall", WallBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_WALL).mapColor(dyeColor), false);
         return new DriedInkBlockFamily(DRIED_INK, DRIED_INK_STAIRS, DRIED_INK_SLAB, DRIED_INK_WALL, DRIED_INK_BRICKS, DRIED_INK_BRICK_STAIRS, DRIED_INK_BRICK_SLAB, DRIED_INK_BRICK_WALL, DRIED_INK_TILES,
                 DRIED_INK_TILE_STAIRS, DRIED_INK_TILE_SLAB, DRIED_INK_TILE_WALL);
     }
@@ -67,7 +69,7 @@ public record DriedInkBlockFamily(Block driedInk, Block driedInkStairs, Block dr
         provider.dropSelf(family.driedInkTileWall);
     }
 
-    public static void generateRecipes(CipherLibRecipeGenerator provider, DriedInkBlockFamily family, RecipeOutput output) {
+    public static void generateRecipes(ERecipeGenerator provider, DriedInkBlockFamily family, RecipeOutput output) {
         provider.offerStairsRecipeWithStonecutting(family.driedInk, family.driedInkStairs);
         provider.offerSlabRecipeWithStonecutting(family.driedInk, family.driedInkSlab);
         provider.offerWallRecipeWithStonecutting(family.driedInk, family.driedInkWall);

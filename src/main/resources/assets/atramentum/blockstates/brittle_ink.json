@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "decay_phase=0": {
+      "model": "atramentum:block/brittle_ink_0"
+    },
+    "decay_phase=1": {
+      "model": "atramentum:block/brittle_ink_1"
+    },
+    "decay_phase=2": {
+      "model": "atramentum:block/brittle_ink_2"
+    }
+  }
+}

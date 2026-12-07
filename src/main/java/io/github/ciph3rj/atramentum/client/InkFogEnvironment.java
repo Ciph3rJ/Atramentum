@@ -1,7 +1,7 @@
 package io.github.ciph3rj.atramentum.client;
 
 import io.github.ciph3rj.atramentum.util.AtramentumTags;
-import io.github.ciph3rj.atramentum.util.LivingEntityAccessor;
+import io.github.ciph3rj.atramentum.util.accessors.LivingEntityAccessor;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;

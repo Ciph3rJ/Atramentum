@@ -1,10 +1,11 @@
 package io.github.ciph3rj.atramentum.mixin;
 
 import io.github.ciph3rj.atramentum.content.AtramentumBlocks;
-import io.github.ciph3rj.atramentum.content.AtramentumMobEffects;
+import io.github.ciph3rj.atramentum.content.AtramentumUnvariedRegistries;
+import io.github.ciph3rj.atramentum.entity.InkBlob;
 import io.github.ciph3rj.atramentum.fluid.Ink;
 import io.github.ciph3rj.atramentum.util.AtramentumTags;
-import io.github.ciph3rj.atramentum.util.LivingEntityAccessor;
+import io.github.ciph3rj.atramentum.util.accessors.LivingEntityAccessor;
 import io.github.ciph3rj.atramentum.util.inkplayereffects.AtramentumInkPlayerEffects;
 import io.github.ciph3rj.atramentum.util.inkplayereffects.InkPlayerEffect;
 import io.github.ciph3rj.atramentum.util.inkplayereffects.InkPlayerEffectRegistry;
@@ -66,6 +67,11 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
         this.inkEffect = inkEffect;
     }
 
+    @Inject(method = "dismountVehicle", at = @At("HEAD"), cancellable = true)
+    public void ink$stopMount(Entity entity, CallbackInfo ci) {
+        if (entity instanceof InkBlob) ci.cancel();
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("HEAD"))
     public void atramentum$addAdditionalSaveData(ValueOutput valueOutput, CallbackInfo ci) {
         if(getInkEffect() != null) valueOutput.store("Ink Effect", InkPlayerEffect.CODEC, getInkEffect());
@@ -78,12 +84,15 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
 
     @Inject(method = "tick", at = @At("HEAD"))
     public void tick(CallbackInfo ci) {
-        if (this.level().getBlockState(this.blockPosition()).is(AtramentumTags.BlockTags.INK) || this.level().getFluidState(this.blockPosition()).getType() instanceof Ink && InkPlayerEffectRegistry.INK_PLAYER_EFFECT_ASSIGNMENTS.containsKey(this.level().getFluidState(this.blockPosition()).getType()) && !this.hasEffect(AtramentumMobEffects.INKED))
+        if (this.level().getBlockState(this.blockPosition()).is(AtramentumTags.BlockTags.INK)  || this.level().getFluidState(this.blockPosition()).getType() instanceof Ink && InkPlayerEffectRegistry.INK_PLAYER_EFFECT_ASSIGNMENTS.containsKey(this.level().getFluidState(this.blockPosition()).getType()) && !this.hasEffect(AtramentumUnvariedRegistries.INKED))
             this.setInkEffect(InkPlayerEffectRegistry.getFromBlock(this.level().getBlockState(this.blockPosition()).getBlock()));
+
+        if (this.level().getBlockState(this.blockPosition()).is(AtramentumBlocks.BRITTLE_INK) && this.level().getBlockState(this.blockPosition()).getValue(AtramentumUnvariedRegistries.DECAY_PHASE) > 0)
+            this.setInkEffect(AtramentumInkPlayerEffects.BLACK);
 
         if (this.level().getBlockState(BlockPos.containing(this.getEyePosition())).is(AtramentumBlocks.GLOW_INK) && !this.hasEffect(MobEffects.GLOWING)) this.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0));
 
-        if (this.isInMotion && !this.isInWaterOrRain() && !this.isInPowderSnow && this.onGround() && this.hasEffect(AtramentumMobEffects.INKED) &&
+        if (this.isInMotion && !this.isInWaterOrRain() && !this.isInPowderSnow && this.onGround() && this.hasEffect(AtramentumUnvariedRegistries.INKED) &&
                 !this.getItemBySlot(EquipmentSlot.FEET).is(AtramentumTags.ItemTags.COVERS_INK_FOOTSTEPS)) {
             float particleOffset = (float) this.random.nextInt(-40, 40) / 100;
             int particleAmount = this.random.nextInt(1, 5);
@@ -94,7 +103,7 @@ public abstract class LivingEntityMixin extends Entity implements LivingEntityAc
             this.level().playSound(this, this.blockPosition(), SoundEvents.HONEY_BLOCK_STEP, SoundSource.BLOCKS, 10, 1);
         }
 
-        if (this.hasEffect(AtramentumMobEffects.INKED) && this.isInWaterOrRain()) this.removeEffect(AtramentumMobEffects.INKED);
+        if (this.hasEffect(AtramentumUnvariedRegistries.INKED) && this.isInWaterOrRain()) this.removeEffect(AtramentumUnvariedRegistries.INKED);
 
         isInMotion = this.getX() != this.savedPos.x() || this.getY() != this.savedPos.y() || this.getZ() != this.savedPos.z();
 

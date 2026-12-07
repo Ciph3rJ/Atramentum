@@ -2,7 +2,7 @@ package io.github.ciph3rj.atramentum.client.particle;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.ciph3rj.atramentum.content.AtramentumParticleTypes;
+import io.github.ciph3rj.atramentum.content.AtramentumUnvariedRegistries;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ScalableParticleOptionsBase;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -28,6 +28,6 @@ public class DyedInkFootstepParticleOptions extends ScalableParticleOptionsBase 
 
     @Override
     public ParticleType<?> getType() {
-        return AtramentumParticleTypes.DYED_INK_FOOTSTEPS;
+        return AtramentumUnvariedRegistries.DYED_INK_FOOTSTEPS;
     }
 }

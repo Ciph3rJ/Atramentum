@@ -1,12 +1,12 @@
 package io.github.ciph3rj.atramentum.util.inkplayereffects;
 
 import io.github.ciph3rj.atramentum.client.particle.DyedInkFootstepParticleOptions;
-import io.github.ciph3rj.atramentum.content.AtramentumParticleTypes;
+import io.github.ciph3rj.atramentum.content.AtramentumUnvariedRegistries;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
 
 public interface AtramentumInkPlayerEffects {
-    InkPlayerEffect GLOW = new InkPlayerEffect(AtramentumParticleTypes.GLOW_INK_FOOTSTEPS, ARGB.opaque(0x4BDEBA));
+    InkPlayerEffect GLOW = new InkPlayerEffect(AtramentumUnvariedRegistries.GLOW_INK_FOOTSTEPS, ARGB.opaque(0x4BDEBA));
 
     InkPlayerEffect WHITE = new InkPlayerEffect(new DyedInkFootstepParticleOptions(DyeColor.WHITE.getTextureDiffuseColor(), 1), DyeColor.WHITE.getTextureDiffuseColor());
     InkPlayerEffect LIGHT_GRAY = new InkPlayerEffect(new DyedInkFootstepParticleOptions(DyeColor.LIGHT_GRAY.getTextureDiffuseColor(), 1), DyeColor.LIGHT_GRAY.getTextureDiffuseColor());
