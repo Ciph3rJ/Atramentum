@@ -95,7 +95,7 @@ public class Atramentum implements ModInitializer {
 		//////////////////////////
 
 		FabricDefaultAttributeRegistry.register(AtramentumEntities.INKLING, Inkling.createAttributes());
-		FabricDefaultAttributeRegistry.register(AtramentumEntities.INKOLOGER, Inkologer.createAttributes());
+//		FabricDefaultAttributeRegistry.register(AtramentumEntities.INKOLOGER, Inkologer.createAttributes());
 		FabricDefaultAttributeRegistry.register(AtramentumEntities.INK_BLOB, AttributeSupplier.builder().add(Attributes.MAX_HEALTH, 1)
 				.add(Attributes.FOLLOW_RANGE, 0).add(Attributes.WAYPOINT_TRANSMIT_RANGE, 0).add(Attributes.STEP_HEIGHT, 0).add(Attributes.MOVEMENT_EFFICIENCY, 0)
 				.add(Attributes.GRAVITY, 0).add(Attributes.SCALE, 1).add(Attributes.ARMOR, 0).add(Attributes.ARMOR_TOUGHNESS, 0).add(Attributes.CAMERA_DISTANCE)

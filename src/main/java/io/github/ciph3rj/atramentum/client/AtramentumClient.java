@@ -66,7 +66,7 @@ public class AtramentumClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(InklingModel.INKLING, InklingModel::getTexturedModelData);
         EntityRenderers.register(AtramentumEntities.INKLING, InklingRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(InkologerModel.INKOLOGER, InkologerModel::createBodyLayer);
-        EntityRenderers.register(AtramentumEntities.INKOLOGER, InkologerRenderer::new);
+//        EntityRenderers.register(AtramentumEntities.INKOLOGER, InkologerRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(InkBlobModel.INK_BLOB, InkBlobModel::createBodyLayer);
         EntityRenderers.register(AtramentumEntities.INK_BLOB, InkBlobRenderer::new);
         EntityRenderers.register(AtramentumEntities.INK_BLAST, InkBlastRenderer::new);

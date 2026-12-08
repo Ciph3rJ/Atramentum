@@ -35,7 +35,7 @@ public interface AtramentumItems {
     Item INKLING_HEAD = registry.registerItem("inkling_head", properties -> new StandingAndWallBlockItem(AtramentumBlocks.INKLING_HEAD, AtramentumBlocks.INKLING_WALL_HEAD, Direction.DOWN,  Waypoint.addHideAttribute(properties)), new Item.Properties().equippableUnswappable(EquipmentSlot.HEAD));
 
     Item INKLING_SPAWN_EGG = registry.registerItem("inkling_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(AtramentumEntities.INKLING));
-    Item INKOLOGER_SPAWN_EGG = registry.registerItem("inkologer_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(AtramentumEntities.INKOLOGER));
+//    Item INKOLOGER_SPAWN_EGG = registry.registerItem("inkologer_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(AtramentumEntities.INKOLOGER));
 
     static void init() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Atramentum.id("atramentum"), FabricItemGroup.builder()
@@ -65,7 +65,7 @@ public interface AtramentumItems {
 
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
             entries.accept(AtramentumItems.INKLING_SPAWN_EGG);
-            entries.accept(AtramentumItems.INKOLOGER_SPAWN_EGG);
+//            entries.accept(AtramentumItems.INKOLOGER_SPAWN_EGG);
         });
     }
 }
